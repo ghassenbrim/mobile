@@ -1,7 +1,6 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from './AppText';
-import Icon from './Icon';
-import type { IconName } from './Icon';
+import Icon, { type IconName } from './Icon';
 import type { Category } from '../data/categories';
 import { theme } from '../theme/theme';
 export type AppPickerProps = {
@@ -18,32 +17,32 @@ export default function AppPicker({ selectedItem, onPress, placeholder = 'Choose
       accessibilityValue={{ text: label }}
       accessibilityHint="Opens category choices"
       onPress={onPress}
-      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.trigger, pressed && styles.pressed]}
     >
-      {icon ? (
-        <Icon name={icon} size={24} color={theme.colors.muted} backgroundColor="transparent" />
-      ) : null}
-      <AppText style={styles.label}>{label}</AppText>
-      <Icon name="chevron-down" size={24} color={theme.colors.muted} backgroundColor="transparent" />
+      {icon ? <Icon name={icon} size={32} /> : null}
+      <View style={styles.copy}>
+        <AppText>{label}</AppText>
+      </View>
+      <Icon name="chevron-down" size={24} backgroundColor={theme.colors.primary} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  trigger: {
+    minHeight: 52,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 52,
-    padding: theme.spacing.md,
     gap: theme.spacing.sm,
+    padding: theme.spacing.md,
+    backgroundColor: theme.colors.surface,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: theme.colors.border,
-    borderRadius: theme.radii.small,
-    backgroundColor: theme.colors.surface,
   },
-  label: {
+  copy: {
     flex: 1,
-    flexShrink: 1,
+    minWidth: 0,
   },
   pressed: {
     opacity: 0.65,
