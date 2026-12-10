@@ -1,6 +1,10 @@
+import AppText from '../AppText';
+import { theme } from '../../theme/theme';
 export type ErrorMessageProps = { error?: string; visible?: boolean };
 export default function ErrorMessage({ error, visible }: ErrorMessageProps) {
-  // TODO M08.3.2: render readable prefixed AppText only when visible and error is present.
-  void error; void visible;
-  return null;
+  return visible && error ? (
+    <AppText accessibilityLiveRegion="polite" style={{ color: theme.colors.danger }}>
+      Error: {error}
+    </AppText>
+  ) : null;
 }
